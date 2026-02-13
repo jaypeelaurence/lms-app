@@ -1,0 +1,38 @@
+name: Deploy to EC2 Master
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Set up SSH
+      uses: webfactory/ssh-agent@v0.8.0
+      with:
+        ssh-private-key: ${{ secrets.ABT_PROD_SSH_KEY }}
+
+    - name: Deploy to EC2
+      env:
+        EME_PROD_ENV: ${{ vars.EME_PROD_ENV }}
+        APP_DIR: /var/www/app/EME-app
+      run: |
+        ssh -o StrictHostKeyChecking=no ${{ vars.EME_PROD_HOST }} 'bash -se' << EOF
+          set -euo pipefail
+          export APP_DIR="$APP_DIR"
+          export EME_PROD_ENV="$EME_PROD_ENV"
+          echo "\$EME_PROD_ENV" | base64 -d > \$APP_DIR/.env
+          cd \$APP_DIR
+          git fetch --depth=1 origin master
+          git reset --hard origin/master
+          npm install
+          npm ci
+          npm run build
+          pm2 reload all --update-env
+        EOF
