@@ -18,7 +18,6 @@ function RouteToIndex() {
 
 const Public = () => (
   <>
-    Hello,
     <Helmet />
     <ScrollToTop />
     <Routes>
