@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 import { Route, Routes, useNavigate } from 'react-router-dom';
 
-import { Helmet, ScrollToTop } from 'utils/hooks';
+import { Helmet } from 'utils/hooks';
 
 import ROUTES from './Routes';
 
@@ -19,7 +19,6 @@ function RouteToIndex() {
 const Public = () => (
   <>
     <Helmet />
-    <ScrollToTop />
     <Routes>
       {ROUTES.map(({ path, to, element, index }, _index) => (
         <Route
