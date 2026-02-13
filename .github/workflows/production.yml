@@ -20,14 +20,15 @@ jobs:
 
     - name: Deploy to EC2
       env:
-        EME_PROD_ENV: ${{ vars.EME_PROD_ENV }}
-        APP_DIR: /var/www/app/EME-app
+        APP_PROD_ENV: ${{ vars.EME_PROD_ENV }}
+        APP_PROD_HOST: ${{ vars.EME_PROD_HOST }}
+        APP_DIR: /var/www/app/eme-app
       run: |
-        ssh -o StrictHostKeyChecking=no ${{ vars.EME_PROD_HOST }} 'bash -se' << EOF
+        ssh -o StrictHostKeyChecking=no $APP_PROD_HOST 'bash -se' << EOF
           set -euo pipefail
           export APP_DIR="$APP_DIR"
-          export EME_PROD_ENV="$EME_PROD_ENV"
-          echo "\$EME_PROD_ENV" | base64 -d > \$APP_DIR/.env
+          export APP_PROD_ENV="$APP_PROD_ENV"
+          echo "\$APP_PROD_ENV" | base64 -d > \$APP_DIR/.env
           cd \$APP_DIR
           git fetch --depth=1 origin master
           git reset --hard origin/master
