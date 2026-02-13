@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@config "../../../tailwind.config.ts";
+
+:root {
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.font-serif {
+  font-family: "Playfair Display", serif;
+}
