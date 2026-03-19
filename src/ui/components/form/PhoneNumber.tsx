@@ -1,12 +1,11 @@
+/* eslint-disable import/no-unresolved */
 import { FC } from 'react';
 
-// eslint-disable-next-line import/no-unresolved
 import 'assets/styles/PhoneNumber.css';
 import PhoneInput from 'react-phone-input-2';
 import 'react-phone-input-2/lib/style.css';
 import { cva } from 'class-variance-authority';
 import { lowerCase } from 'lodash';
-// eslint-disable-next-line import/no-unresolved
 import { SIZE } from 'utils/constants';
 
 import { cn } from 'utils/helpers';
