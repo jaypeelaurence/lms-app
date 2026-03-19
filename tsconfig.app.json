@@ -24,7 +24,16 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
 
-    "baseUrl": "./src"
+    "baseUrl": "./src",
+    "paths": {
+      "src/*": ["./*"],
+      "pages/*": ["./pages/*"],
+      "utils/*": ["./utils/*"],
+      "ui/*": ["./ui/*"],
+      "modules/*": ["./modules/*"],
+      "assets/*": ["./assets/*"],
+      "hooks/*": ["./hooks/*"]
+    }
   },
   "include": ["src"]
 }

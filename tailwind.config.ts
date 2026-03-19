@@ -34,6 +34,21 @@ export default {
           secondary: "#dee3e7",
           tertiary: "#cfd6dd",
         },
+        success: {
+          base: "#10B981",
+          dark: "#059669",
+          light: "#6EE7B7",
+        },
+        warning: {
+          base: "#F59E0B",
+          dark: "#D97706",
+          light: "#FBBF24",
+        },
+        danger: {
+          base: "#EF4444",
+          dark: "#DC2626",
+          light: "#F87171",
+        },
         title: "#1f2937",
         content: "#374151",
         placeholder: "#6b7280",
