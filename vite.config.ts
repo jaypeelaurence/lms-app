@@ -20,4 +20,8 @@ export default defineConfig({
       hooks: path.resolve("src/hooks"),
     },
   },
+  preview: {
+    host: true,
+    allowedHosts: true,
+  },
 });

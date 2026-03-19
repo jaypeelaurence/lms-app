@@ -12,8 +12,18 @@
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
+    "types": ["vite/client"],
 
     "baseUrl": "src",
+    "paths": {
+      "src/*": ["./*"],
+      "pages/*": ["./pages/*"],
+      "utils/*": ["./utils/*"],
+      "ui/*": ["./ui/*"],
+      "modules/*": ["./modules/*"],
+      "assets/*": ["./assets/*"],
+      "hooks/*": ["./hooks/*"]
+    }
   },
   "include": ["src"]
 }

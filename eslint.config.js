@@ -36,6 +36,7 @@ export default defineConfig([
     settings: {
       'import/resolver': {
         typescript: {
+          alwaysTryTypes: true,
           project: './tsconfig.app.json',
         },
       },
@@ -55,6 +56,8 @@ export default defineConfig([
       ],
 
       "@typescript-eslint/no-explicit-any": "off",
+
+      "import/no-unresolved": ["error", { "ignore": ["\\.css$"] }],
 
       "import/order": [
         "error",

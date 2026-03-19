@@ -1,0 +1,40 @@
+/* container */
+.react-tel-input .flag-dropdown {
+  border: none !important;
+  background: transparent !important;
+}
+
+/* default */
+.react-tel-input .selected-flag {
+  background: transparent !important;
+}
+
+/* hover */
+.react-tel-input .selected-flag:hover {
+  background: transparent !important;
+}
+
+/* focus */
+.react-tel-input .selected-flag:focus {
+  background: transparent !important;
+}
+
+/* active */
+.react-tel-input .selected-flag:active {
+  background: transparent !important;
+}
+
+/* open dropdown */
+.react-tel-input .flag-dropdown.open .selected-flag {
+  background: transparent !important;
+}
+
+/* open + hover */
+.react-tel-input .flag-dropdown.open .selected-flag:hover {
+  background: transparent !important;
+}
+
+/* open + active */
+.react-tel-input .flag-dropdown.open .selected-flag:active {
+  background: transparent !important;
+}
