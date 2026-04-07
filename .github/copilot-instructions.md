@@ -1,4 +1,4 @@
-# ABT AI App — Copilot Instructions
+# Copilot Instructions
 
 React 19 + TypeScript + Vite frontend with Tailwind CSS v4, React Router v7, TanStack Query v5, and Zustand v5.
 
@@ -29,11 +29,42 @@ src/
 
 Every directory has an `index.ts` barrel file. Always import from the barrel, never from the file directly (e.g., `import { Button } from 'ui/components/common'`).
 
+## Naming Conventions
+
+| Thing | Convention | Example |
+|---|---|---|
+| React components | PascalCase | `ResourceCard`, `Hero` |
+| Component files | PascalCase | `ResourceCard.tsx`, `Navbar.tsx` |
+| Hook files | camelCase, `use` prefix | `useQueryParams.ts`, `useModal` |
+| Utility / helper files | camelCase | `className.ts`, `toCurrency.ts` |
+| Barrel files | always `index.ts` | `index.ts` |
+| Data files | camelCase | `resources.ts` |
+| Props interface (simple) | `PROPS` in ALL_CAPS | `interface PROPS { … }` |
+| Props interface (complex) | `<Component>Props` | `interface ResourceCardProps { … }` |
+| Generic interfaces | PascalCase describing shape | `interface ShowModalArgs { … }` |
+| Shared/util types | PascalCase | `type ERROR`, `type ModalSize` |
+| Enums | SCREAMING_SNAKE_CASE name, PascalCase members | `enum SIZE { Small = 'sm' }` |
+| Enum members | PascalCase | `SIZE.Medium`, `POSITION.TopLeft` |
+| Module-level constants | SCREAMING_SNAKE_CASE | `const SIGN_UP_URL`, `const QUERY_OPTIONS` |
+| Local variables | camelCase | `const navigate`, `const filtered` |
+| Event handlers | `handle` prefix | `const handleCloseModal = () => { … }` |
+| Boolean state / props | `is` / `has` prefix | `isAuthenticated`, `isActive` |
+| CVA style objects | camelCase, `Classes` suffix | `const buttonClasses = cva(…)` |
+| React Contexts | PascalCase, `Context` suffix | `export const ModalContext` |
+| Zustand store hook | camelCase, `use` prefix | `const useProvider = create(…)` |
+| Route arrays | `ROUTE[]` typed, `Routes` variable name | `const Routes: ROUTE[] = […]` |
+| Lazy-loaded page vars | PascalCase matching component | `const ResourceHub = lazy(…)` |
+
 ## Code Style
 
-- **Components:** Arrow function components typed as `FC<Props>` or `FC<PropsWithChildren>`. Use named exports for all reusable components; default exports for containers and pages only.
-- **Props interfaces:** Name them `PROPS` for simple cases, or `<Component>Props` for more complex types. Extend HTML element attributes when appropriate: `interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonClasses>`.
-- **File names:** PascalCase for components (`FirstHome.tsx`), camelCase for hooks and utilities (`useQueryParams.ts`, `className.ts`).
+- **Components:** Arrow function components typed as `FC<Props>` or `FC<PropsWithChildren>`. Use named
+  exports for all reusable components; default exports for containers and pages only.
+- **Props interfaces:** Name them `PROPS` for simple cases, or `<Component>Props` for more complex
+  types. Extend HTML element attributes when appropriate:
+  `interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+  VariantProps<typeof buttonClasses>`.
+- **File names:** PascalCase for components (`FirstHome.tsx`), camelCase for hooks and utilities
+  (`useQueryParams.ts`, `className.ts`).
 - **Line length:** Max 100 characters (ESLint enforced).
 - **Semicolons:** Always required (ESLint enforced).
 - **No `any`:** `@typescript-eslint/no-explicit-any` is off — use only when genuinely necessary.
@@ -178,5 +209,12 @@ npm run lint        # ESLint --fix
 npm run pretty      # Prettier --write src/**
 npm run preview     # Preview production build
 ```
+
+**After every code change, run `npm run lint` and verify there are zero errors and zero warnings before considering the task complete.** The ESLint config enforces `--max-warnings 0`, so any warning is treated as an error. Common rules to respect:
+
+- Max line length is **100 characters** (`max-len`). Break long strings across multiple lines using array syntax in `cn()` or CVA.
+- Import order must follow the defined groups: React built-ins → external packages → internal aliases. A blank line is required between groups.
+- No unused variables or imports.
+- Semicolons are always required.
 
 Commits must follow **Conventional Commits** (commitlint enforced via Husky).
