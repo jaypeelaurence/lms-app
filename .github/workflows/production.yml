@@ -32,7 +32,6 @@ jobs:
           cd \$APP_DIR
           git fetch --depth=1 origin master
           git reset --hard origin/master
-          npm install
           npm ci
           npm run build
           pm2 reload all --update-env
