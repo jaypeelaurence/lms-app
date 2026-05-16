@@ -4,6 +4,7 @@ import {
   Ref,
   InputHTMLAttributes,
   ReactElement,
+  ElementRef,
 } from 'react';
 
 import { useFormContext } from 'react-hook-form';
@@ -125,6 +126,7 @@ const Input = forwardRef(
       formState: { errors, touchedFields },
     } = useFormContext();
     const [showPassword, setShowPassword] = useState(false);
+    const registeredField = name ? register(name) : undefined;
 
     let inputType = type;
     if (type === 'password') {
@@ -136,6 +138,19 @@ const Input = forwardRef(
 
     const hasError = !!fieldError && isTouched;
     const hasTrailingAction = type === 'password' || !!addon;
+
+    const handleInputRef = (element: ElementRef<'input'>) => {
+      registeredField?.ref(element);
+
+      if (typeof ref === 'function') {
+        ref(element);
+        return;
+      }
+
+      if (ref) {
+        ref.current = element;
+      }
+    };
 
     return (
       <div className={cn('space-y-2.5', className)}>
@@ -162,9 +177,9 @@ const Input = forwardRef(
               </div>
             )}
             <input
-              ref={ref}
-              {...register(name as string)}
+              {...registeredField}
               {...props}
+              ref={handleInputRef}
               type={inputType}
               name={name}
               className={cn(
