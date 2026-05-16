@@ -1,6 +1,5 @@
-import { FC, useMemo } from 'react';
+import { FC, useEffect, useMemo } from 'react';
 
-import { Helmet as _Helmet } from 'react-helmet';
 import { isEmpty } from 'lodash';
 
 interface PROPS {
@@ -16,7 +15,11 @@ const Helmet: FC<PROPS> = ({ title }) => {
     return `${title} | ${appTitle}`;
   }, [title]);
 
-  return <_Helmet title={headTitle} />;
+  useEffect(() => {
+    document.title = headTitle;
+  }, [headTitle]);
+
+  return null;
 };
 
 export default Helmet;
