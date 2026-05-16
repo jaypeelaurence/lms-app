@@ -5,6 +5,7 @@ interface ROUTE {
   path: string;
   to?: string;
   element?: () => ReactNode;
+  children?: Omit<ROUTE, 'children'>[];
 }
 
 export default ROUTE;
