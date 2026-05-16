@@ -4,6 +4,7 @@ import {
   Ref,
   InputHTMLAttributes,
   ReactElement,
+  ElementRef,
 } from 'react';
 
 import { useFormContext } from 'react-hook-form';
@@ -125,6 +126,7 @@ const Input = forwardRef(
       formState: { errors, touchedFields },
     } = useFormContext();
     const [showPassword, setShowPassword] = useState(false);
+    const registeredField = name ? register(name) : undefined;
 
     let inputType = type;
     if (type === 'password') {
@@ -135,6 +137,20 @@ const Input = forwardRef(
     const isTouched = name ? touchedFields[name] : false;
 
     const hasError = !!fieldError && isTouched;
+    const hasTrailingAction = type === 'password' || !!addon;
+
+    const handleInputRef = (element: ElementRef<'input'>) => {
+      registeredField?.ref(element);
+
+      if (typeof ref === 'function') {
+        ref(element);
+        return;
+      }
+
+      if (ref) {
+        ref.current = element;
+      }
+    };
 
     return (
       <div className={cn('space-y-2.5', className)}>
@@ -161,9 +177,9 @@ const Input = forwardRef(
               </div>
             )}
             <input
-              ref={ref}
-              {...register(name as string)}
+              {...registeredField}
               {...props}
+              ref={handleInputRef}
               type={inputType}
               name={name}
               className={cn(
@@ -172,6 +188,7 @@ const Input = forwardRef(
                   textType: hasError ? 'danger' : textType,
                 }),
                 icon && 'pl-10',
+                hasTrailingAction && 'pr-10',
                 hideNumberStepper &&
                   '[&::-webkit-outer-spin-button]:appearance-none',
                 '[&::-webkit-inner-spin-button]:appearance-none',
@@ -180,8 +197,14 @@ const Input = forwardRef(
             />
             {type === 'password' && (
               <button
-                className="absolute -translate-y-1/2 right-3 top-1/2 text-content"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className={cn(
+                  'absolute -translate-y-1/2 right-3 top-1/2',
+                  'flex size-5 items-center justify-center',
+                  'text-content hover:text-title',
+                )}
                 type="button"
+                title={showPassword ? 'Hide password' : 'Show password'}
                 onClick={() => setShowPassword(!showPassword)}
               >
                 {showPassword ? <BsEyeSlash /> : <BsEye />}

@@ -2,13 +2,16 @@ import { FC, lazy, Suspense, useEffect } from 'react';
 
 import AOS from 'aos';
 
+import { useProvider } from 'utils/providers';
+
 import Loading from './Loading';
 
 const Public = lazy(() => import('./public'));
-
-const Routes = () => <Public />;
+const Private = lazy(() => import('./private'));
 
 const Page: FC = () => {
+  const { isAuthenticated } = useProvider();
+
   useEffect(() => {
     AOS.init({
       disable: false,
@@ -25,7 +28,7 @@ const Page: FC = () => {
         </div>
       }
     >
-      <Routes />
+      {isAuthenticated ? <Private /> : <Public />}
     </Suspense>
   );
 };

@@ -8,9 +8,9 @@ export default {
     extend: {
       colors: {
         primary: {
-          base: "#00d5be",
-          dark: "#009b8a",
-          light: "#33deca",
+          base: "#3b9ed9",
+          dark: "#2880b9",
+          light: "#7ec8e8",
         },
         secondary: {
           base: "#64768f",
@@ -18,10 +18,10 @@ export default {
           light: "#8694ab",
         },
         fill: {
-          primary: "#0e2032",
-          secondary: "#1a3a52",
-          tertiary: "#2d5a7b",
-          quarternary: "#4a7ba7",
+          primary: "#0d1f33",
+          secondary: "#001523",
+          tertiary: "#1e4060",
+          quarternary: "#002c49",
         },
         separator: {
           primary: "#e5e7eb",
@@ -30,9 +30,9 @@ export default {
           quarternary: "#6b7280",
         },
         card: {
-          primary: "#f0f3f5",
-          secondary: "#dee3e7",
-          tertiary: "#cfd6dd",
+          primary: "#ffffff",
+          secondary: "#f0f2f5",
+          tertiary: "#e4e8ed",
         },
         success: {
           base: "#10B981",
@@ -49,10 +49,10 @@ export default {
           dark: "#DC2626",
           light: "#F87171",
         },
-        title: "#1f2937",
+        title: "#0d1f33",
         content: "#374151",
-        placeholder: "#6b7280",
-        disabled: "#6b7280",
+        placeholder: "#9ca3af",
+        disabled: "#d1d5db",
       },
     },
   },

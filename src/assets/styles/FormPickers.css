@@ -1,0 +1,39 @@
+.datefield .react-datepicker-wrapper,
+.datefield .react-datepicker__input-container {
+  width: 100%;
+}
+
+.datefield .react-datepicker {
+  border-color: theme(colors.separator.primary);
+  border-radius: 6px;
+  color: theme(colors.content);
+  font-family: inherit;
+}
+
+.datefield .react-datepicker__header {
+  background: theme(colors.card.primary);
+  border-bottom: 0;
+}
+
+.datefield .react-datepicker__day--selected,
+.datefield .react-datepicker__day--in-range,
+.datefield .react-datepicker__day--keyboard-selected {
+  background: theme(colors.primary.base);
+  color: theme(colors.card.primary);
+}
+
+.datefield .react-datepicker__day--in-selecting-range,
+.datefield .react-datepicker__day:hover {
+  background: theme(colors.primary.light);
+  color: theme(colors.title);
+}
+
+.rich-text-container .ck-editor__editable {
+  min-height: 160px;
+  outline: none;
+}
+
+.rich-text-container .ck-toolbar {
+  border-color: theme(colors.separator.secondary);
+  border-radius: 4px;
+}
